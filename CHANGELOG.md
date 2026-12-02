@@ -22,6 +22,13 @@ Line wrap the file at 100 chars.                                              Th
 ## [Unreleased]
 
 
+## [1.3.1.0] - 2026-12-02
+### Fixed
+- Release context transaction even if a firewall transaction fails to be aborted. Since
+  `WdfWaitLockAcquire` disables normal kernel APCs, not doing so caused a `APC_INDEX_MISMATCH` bug
+  check on system call exit.
+
+
 ## [1.3.0.0] - 2026-03-25
 ### Changed
 - Pass in sublayer GUIDs to use for filters instead of hardcoding them. This is a breaking change to
